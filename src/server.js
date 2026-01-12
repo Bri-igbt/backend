@@ -4,16 +4,21 @@ import { connectDB, disconnectDB } from './configs.js/db.js';
 
 import movieRoutes from './routes/movieRoutes.js';
 import authRoutes from './routes/authRoutes.js';
+import watchlistRoutes from './routes/watchlistRoutes.js';
 
 config();
 await connectDB();
 
 const app = express();
-app.use(express.json());
 
-// Routes
+// Body Parsing Middleware
+app.use(express.json());
+app.use(express.urlencoded({ extended: true }));
+
+// API Routes
 app.use("/movies", movieRoutes);
 app.use("/auth", authRoutes);
+app.use("/watchlist", watchlistRoutes);
 
 const PORT = 5001;
 
