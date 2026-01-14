@@ -1,21 +1,24 @@
 import express from 'express';
+import { 
+    getMovieById, 
+    getMovies, 
+    getFeaturedMovies,
+    getMoviesByGenre,
+    searchMovies ,
+    createMovie,
+    updateMovie,
+} from '../controllers/movieController.js';
+import { validateRequest } from '../middleware/validateMiddleware.js';
+import { createMovieSchema, updateMovieSchema } from '../validators/movieValidator.js';
 
 const router = express.Router();
 
-router.get('/', (req, res) => {
-    res.json({ httpMethod: 'get' });
-});
-
-router.post('/', (req, res) => {
-    res.json({ httpMethod: 'post' });
-});
-
-router.put('/', (req, res) => {
-    res.json({ httpMethod: 'put' });
-});
-
-router.delete('/', (req, res) => {
-    res.json({ httpMethod: 'delete' });
-});
+router.get('/', getMovies);
+router.get('/:id', getMovieById);
+router.get('/featured', getFeaturedMovies);
+router.get('/genre/:genre', getMoviesByGenre);
+router.get('/search', searchMovies);
+router.post('/create', validateRequest(createMovieSchema), createMovie);
+router.put('/update/:id', validateRequest(updateMovieSchema), updateMovie);
 
 export default router;

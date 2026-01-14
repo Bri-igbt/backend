@@ -33,7 +33,7 @@ const register = async (req, res) => {
     // Generate JWT token
     const token = generateToken(newUser.id, res);
 
-    res.status(201).json({
+    res.status(200).json({
         status: 'success',
         data: {
             id: newUser.id,

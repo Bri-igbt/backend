@@ -26,6 +26,8 @@ const server = app.listen(PORT, () => {
     console.log(`Server running on port ${PORT}`);
 });
 
+
+// HANDLE UNHANDLED PROMISE REJECTIONS
 process.on("unhandledRejection", async (error) => {
     console.error("Unhandled Rejection:", error);
     server.close(async () => {
@@ -34,12 +36,14 @@ process.on("unhandledRejection", async (error) => {
     });
 });
 
+// HANDLE UNCAUGHT EXCEPTIONS
 process.on("uncaughtException", async (error) => {
     console.error("Uncaught Exception:", error);
     await disconnectDB();
     process.exit(1);
 });
 
+// GRACEFULLY SHUT DOWN ON SIGTERM
 process.on("SIGTERM", async () => {
     console.log("SIGTERM received");
     server.close(async () => {
